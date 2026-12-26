@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="824" viewBox="0 0 1280 824" role="img" font-family="Inter,Arial,DejaVu Sans,sans-serif">
+<title>Pizza sales by size</title><desc>The Spicy Italian led sales. The Sicilian led order frequency.</desc>
+<rect x="0" y="0" width="1280.00" height="824" rx="0" fill="#F3F6F9"/>
+<rect x="0" y="0" width="1280.00" height="67" rx="0" fill="#13283E"/>
+<rect x="48" y="34" width="8.00" height="15" rx="1" fill="#5ED3C7"/>
+<rect x="59" y="18" width="8.00" height="31" rx="1" fill="#FFFFFF"/>
+<rect x="70" y="27" width="8.00" height="22" rx="1" fill="#E9B154"/>
+<text x="97.0" y="41.0" font-size="20" font-weight="700" text-anchor="start" fill="#FFFFFF">Furqaan Panwala</text>
+<path d="M 293.00 21.00 L 293.00 46.00" stroke="#6D899D" stroke-width="1"/>
+<text x="317.0" y="40.0" font-size="17" font-weight="400" text-anchor="start" fill="#D3DFEB">Analytics portfolio</text>
+<text x="1232.0" y="40.0" font-size="14" font-weight="700" text-anchor="end" fill="#FFFFFF">CASE STUDY   /   06</text>
+<text x="48.0" y="101.0" font-size="14" font-weight="700" text-anchor="start" fill="#A04127">SUPREME CATEGORY   /   FILTERED POWER BI SNAPSHOT</text>
+<text x="48.0" y="149.0" font-size="40" font-weight="700" text-anchor="start" fill="#162C43">Pizza sales by size</text>
+<text x="1232.0" y="143.0" font-size="18" font-weight="400" text-anchor="end" fill="#506479">Which sizes drive the most Supreme pizza sales?</text>
+<rect x="48" y="171" width="281.00" height="99" rx="11" fill="#FFFFFF"/>
+<text x="68.0" y="196.0" font-size="15" font-weight="700" text-anchor="start" fill="#506479">Sales in view</text>
+<text x="68.0" y="232.0" font-size="31" font-weight="700" text-anchor="start" fill="#162C43">$208.2k</text>
+<text x="68.0" y="254.0" font-size="14" font-weight="400" text-anchor="start" fill="#506479">Supreme category</text>
+<rect x="349" y="171" width="281.00" height="99" rx="11" fill="#FFFFFF"/>
+<rect x="349" y="187" width="4.00" height="67" rx="2.0" fill="#A04127"/>
+<text x="369.0" y="196.0" font-size="15" font-weight="700" text-anchor="start" fill="#506479">Share of category</text>
+<text x="369.0" y="232.0" font-size="31" font-weight="700" text-anchor="start" fill="#A04127">100%</text>
+<text x="369.0" y="254.0" font-size="14" font-weight="400" text-anchor="start" fill="#506479">Revenue by size</text>
+<rect x="650" y="171" width="281.00" height="99" rx="11" fill="#FFFFFF"/>
+<text x="670.0" y="196.0" font-size="15" font-weight="700" text-anchor="start" fill="#506479">Largest size by sales</text>
+<text x="670.0" y="232.0" font-size="31" font-weight="700" text-anchor="start" fill="#162C43">Large</text>
+<text x="670.0" y="254.0" font-size="14" font-weight="400" text-anchor="start" fill="#506479">45.27% of revenue</text>
+<rect x="951" y="171" width="281.00" height="99" rx="11" fill="#FFFFFF"/>
+<text x="971.0" y="196.0" font-size="15" font-weight="700" text-anchor="start" fill="#506479">Peak sales period</text>
+<text x="971.0" y="232.0" font-size="31" font-weight="700" text-anchor="start" fill="#162C43">Afternoon</text>
+<text x="971.0" y="254.0" font-size="14" font-weight="400" text-anchor="start" fill="#506479">All Supreme sizes</text>
+<rect x="48" y="286" width="582.00" height="362" rx="14" fill="#FFFFFF"/>
+<text x="73.0" y="327.0" font-size="23" font-weight="700" text-anchor="start" fill="#162C43">Revenue by size</text>
+<text x="73.0" y="354.0" font-size="16" font-weight="400" text-anchor="start" fill="#506479">Supreme category · USD thousands</text>
+<text x="74.0" y="431.0" font-size="16" font-weight="400" text-anchor="start" fill="#162C43">Large</text>
+<rect x="235" y="417.0" width="264.00" height="17" rx="4" fill="#E9EEF3"/>
+<rect x="235" y="417.0" width="264.00" height="17" rx="4" fill="#A04127"/>
+<text x="601.0" y="431.0" font-size="17" font-weight="700" text-anchor="end" fill="#162C43">94.26k</text>
+<text x="74.0" y="513.0" font-size="16" font-weight="400" text-anchor="start" fill="#162C43">Medium</text>
+<rect x="235" y="499.0" width="264.00" height="17" rx="4" fill="#E9EEF3"/>
+<rect x="235" y="499.0" width="186.19" height="17" rx="4" fill="#A04127"/>
+<text x="601.0" y="513.0" font-size="17" font-weight="700" text-anchor="end" fill="#162C43">66.48k</text>
+<text x="74.0" y="595.0" font-size="16" font-weight="400" text-anchor="start" fill="#162C43">Small</text>
+<rect x="235" y="581.0" width="264.00" height="17" rx="4" fill="#E9EEF3"/>
+<rect x="235" y="581.0" width="132.92" height="17" rx="4" fill="#A04127"/>
+<text x="601.0" y="595.0" font-size="17" font-weight="700" text-anchor="end" fill="#162C43">47.46k</text>
+<rect x="650" y="286" width="582.00" height="362" rx="14" fill="#FFFFFF"/>
+<text x="675.0" y="327.0" font-size="23" font-weight="700" text-anchor="start" fill="#162C43">Sales mix</text>
+<text x="675.0" y="354.0" font-size="16" font-weight="400" text-anchor="start" fill="#506479">Share of Supreme sales · all sizes</text>
+<circle cx="794" cy="496" r="92" fill="none" stroke="#A04127" stroke-width="26" stroke-dasharray="258.216 578.053" stroke-dashoffset="0.000" transform="rotate(-90 794 496)"/>
+<circle cx="794" cy="496" r="92" fill="none" stroke="#E9B154" stroke-width="26" stroke-dasharray="181.104 578.053" stroke-dashoffset="-261.685" transform="rotate(-90 794 496)"/>
+<circle cx="794" cy="496" r="92" fill="none" stroke="#8BA3BE" stroke-width="26" stroke-dasharray="128.328 578.053" stroke-dashoffset="-446.257" transform="rotate(-90 794 496)"/>
+<text x="794.0" y="502.0" font-size="32" font-weight="700" text-anchor="middle" fill="#162C43">100%</text>
+<text x="794.0" y="527.0" font-size="15" font-weight="400" text-anchor="middle" fill="#506479">All sizes</text>
+<rect x="936" y="435" width="13.00" height="13" rx="3" fill="#A04127"/>
+<text x="959.0" y="447.0" font-size="16" font-weight="400" text-anchor="start" fill="#162C43">Large</text>
+<text x="1204.0" y="447.0" font-size="17" font-weight="700" text-anchor="end" fill="#162C43">45.27%</text>
+<path d="M 936.00 466.00 L 1205.00 466.00" stroke="#E9EEF3" stroke-width="1.5"/>
+<rect x="936" y="490" width="13.00" height="13" rx="3" fill="#E9B154"/>
+<text x="959.0" y="502.0" font-size="16" font-weight="400" text-anchor="start" fill="#162C43">Medium</text>
+<text x="1204.0" y="502.0" font-size="17" font-weight="700" text-anchor="end" fill="#162C43">31.93%</text>
+<path d="M 936.00 521.00 L 1205.00 521.00" stroke="#E9EEF3" stroke-width="1.5"/>
+<rect x="936" y="545" width="13.00" height="13" rx="3" fill="#8BA3BE"/>
+<text x="959.0" y="557.0" font-size="16" font-weight="400" text-anchor="start" fill="#162C43">Small</text>
+<text x="1204.0" y="557.0" font-size="17" font-weight="700" text-anchor="end" fill="#162C43">22.80%</text>
+<rect x="48" y="665" width="1184.00" height="97" rx="12" fill="#FFFFFF"/>
+<rect x="48" y="681" width="5.00" height="65" rx="2" fill="#A04127"/>
+<text x="73.0" y="703.0" font-size="21" font-weight="700" text-anchor="start" fill="#A04127">The Spicy Italian led sales. The Sicilian led order frequency.</text>
+<text x="73.0" y="735.0" font-size="16" font-weight="400" text-anchor="start" fill="#162C43">Use unit counts for kitchen prep and sales value for menu pricing. The two rankings answer different questions.</text>
+<text x="48.0" y="799.0" font-size="14" font-weight="400" text-anchor="start" fill="#506479">Portfolio sample     /     All sizes</text>
+<text x="1232.0" y="799.0" font-size="14" font-weight="700" text-anchor="end" fill="#A04127">github.com/Fuqqu1711    /    Pizza sales</text>
+</svg>

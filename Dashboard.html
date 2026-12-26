@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Furqaan Panwala | Analytics portfolio</title>
+<style>
+:root{--ink:#15283e;--secondary:#50657a;--accent:#0b7068;--muted:#e7edf3;--line:#dce4ea;--soft:#f3f6f8;--bg:#f3f6f8;--alt:#e2a854;--third:#8a9fb6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.43 "Inter","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+header{background:#12273e;color:white}
+a{color:var(--accent);font-weight:600;text-underline-offset:3px;text-decoration-thickness:1px}
+button,select{background:white;border:1px solid #cad5df;cursor:pointer;border-radius:7px;line-height:1.25;padding:9px 14px;font-size:14px;font-weight:600}
+button:hover,select:hover{border-color:var(--accent);color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #f1a82e;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,3vw,38px);font-weight:700;line-height:1.18;letter-spacing:-1.3px}
+h2{font-size:20px;line-height:1.3;letter-spacing:-.5px}
+nav,main,.switch{width:min(1184px,93%);margin:auto}
+nav,.brand,.actions,.intro,.choices,.label,.numbers,.foot,.block,.barline,.legend,.key,.info,.tabs,.chartMenu{display:flex;align-items:center}
+nav,.intro,.foot,.chartMenu{justify-content:space-between;gap:18px}
+nav{min-height:68px}
+.brand{gap:14px;font-weight:600;font-size:17px;letter-spacing:-.3px}
+.mark{width:30px;height:30px}
+.brand span{border-left:1px solid #617485;padding-left:16px;font-weight:400;font-size:14px;letter-spacing:.2px;color:#d3dfeb}
+.actions{gap:12px}
+.actions a,.actions button{font-size:13px;cursor:pointer;background:none;color:white;border:none;display:flex;align-items:center;gap:8px;text-decoration:none;padding:7px 9px;font-weight:500}
+.actions a:hover,.actions button:hover{background:#28455f;border-radius:6px}
+.actions svg{width:17px;height:17px}
+.switch{padding:15px 0 0}
+.tabs{gap:6px;overflow:auto;scrollbar-width:thin;padding:5px}
+.tabs button{border:none;background:transparent;white-space:nowrap;padding:9px 15px}
+.tabs button[aria-pressed=true]{background:var(--accent);color:white}
+.intro{padding:28px 0 23px;align-items:flex-end}
+.kicker{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:8px}
+.choices{gap:10px;flex-shrink:0}
+.choices label{font-size:13px;font-weight:600;color:var(--secondary)}
+select{min-width:157px;padding:11px 14px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat,.panel,details{background:white;border:1px solid var(--line);border-radius:13px}
+.stat{padding:18px 22px;min-width:0}
+.label{color:var(--secondary);font-weight:600;letter-spacing:-.05px;font-size:14px;gap:8px}
+.label svg{height:17px;width:17px;color:var(--accent)}
+.stat strong{display:block;font-size:clamp(26px,2.85vw,37px);font-weight:700;letter-spacing:-1.35px;line-height:1.22;margin:8px 0 3px}
+.stat:nth-child(2) strong{color:var(--accent)}
+.stat small,.caption{color:var(--secondary);font-size:13px}
+.plots{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:17px 0}
+.panel{min-width:0;padding:22px 24px 16px}
+.caption{margin:4px 0 0}
+.chartMenu{gap:7px}
+.iconBtn{background:none;border:none;padding:2px 3px;color:var(--secondary);display:inline-flex}
+.iconBtn svg{width:20px;height:20px}
+.plot{height:252px;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:14px 0 0}
+.row{display:grid;grid-template-columns:27% 1fr minmax(72px,max-content);gap:12px;align-items:center;font-size:14px;font-weight:500}
+.track{width:100%;height:15px;background:#edf2f6;border-radius:4px;overflow:hidden;display:flex}
+.fill{height:100%;background:var(--accent);border-radius:3px}
+.val{font-weight:600;text-align:right;white-space:nowrap}
+.legend{gap:20px;font-size:13px;line-height:1.35;color:var(--secondary)}
+.key{gap:7px}
+.dot{width:10px;height:10px;border-radius:2px;display:inline-block;flex-shrink:0}
+.stack .row{grid-template-columns:20% 1fr 38px}
+.stack .track{height:25px;background:none}
+.stack .fill{display:flex;justify-content:center;align-items:center;color:white;font-size:13px;font-weight:600;border-radius:0}
+.alt{background:var(--alt);color:var(--ink)!important}
+.pairs{gap:11px}
+.pairs .row{grid-template-columns:20% 1fr;gap:10px}
+.twin{display:flex;align-items:center;gap:8px;line-height:1.2}
+.twin+.twin{margin-top:2px}
+.twin .track{height:8px}
+.twin .val{min-width:49px;font-size:12px}
+.plot.ring{display:grid;grid-template-columns:42% 1fr;gap:5.5%;align-items:center}
+.ring svg{width:100%;height:auto;max-height:215px;overflow:visible}
+.donutkey{padding:12px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;font-size:14px;border-bottom:1px solid var(--line)}
+.donutkey:last-child{border:0}
+.donutkey .key{white-space:nowrap;font-weight:500}
+.donutkey strong{font-size:15px}
+.plot.line svg{display:block;width:100%;height:auto;overflow:visible;max-height:232px}
+.info{background:color-mix(in srgb,var(--accent) 7%,white);padding:19px 23px;gap:16px;align-items:flex-start;border-radius:12px;border:1px solid color-mix(in srgb,var(--accent) 21%,white)}
+.info svg{width:23px;height:23px;color:var(--accent);flex-shrink:0;margin-top:1px}
+.info strong{display:block;font-size:17px;letter-spacing:-.23px;line-height:1.4}
+.info p{margin:4px 0 0;color:#394f61;font-size:14px}
+details{margin-top:15px;padding:0 22px}
+summary{cursor:pointer;font-weight:600;font-size:14px;padding:15px 0}
+details p{margin:0 0 16px;max-width:88ch;color:var(--secondary)}
+details a{display:inline-block;margin:0 20px 15px 0;font-size:14px}
+.foot{padding:17px 0 26px;color:var(--secondary);font-size:12px}
+.foot a{font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:right;padding:6px 5px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+.table{display:block;overflow:auto}
+[hidden]{display:none!important}
+@media(max-width:920px){
+.plots{grid-template-columns:1fr}
+.metrics{grid-template-columns:1fr 1fr}
+.intro{align-items:flex-start;flex-direction:column}
+.stat strong{font-size:30px}
+.plot{height:auto;min-height:232px}
+.actions{gap:4px}
+.brand span{display:none}
+}
+@media(max-width:570px){
+nav,main,.switch{width:92%}
+.brand{gap:8px;font-size:15px}
+.mark{width:23px;height:23px}
+.actions a,.actions button{padding:8px}
+.actions span{display:none}
+nav{min-height:56px}
+.choices{width:100%;justify-content:space-between}
+.choices select{max-width:70%}
+.intro{padding:20px 0 15px;gap:13px}
+.kicker{font-size:10px;letter-spacing:.8px}
+.stat{padding:13px 11px 12px}
+.metrics{gap:9px}
+.label{font-size:12px;letter-spacing:-.2px;gap:3px}
+.label svg{display:none}
+.stat strong{font-size:clamp(19px,6.2vw,27px);margin:6px 0}
+.stat small{display:block;font-size:11px}
+.panel{padding:16px 15px}
+h2{font-size:18px}
+.caption{font-size:12px}
+.plots{gap:12px;margin:12px 0}
+.row{font-size:12px;grid-template-columns:28% 1fr 65px;gap:6px}
+.track{height:12px}
+.stack .row{grid-template-columns:21% 1fr 26px}
+.stack .fill{font-size:11px}
+.legend{font-size:12px;gap:10px}
+.plot{min-height:196px;gap:16px}
+.plot.pairs{gap:10px}
+.plot.line{min-height:146px}
+.donutkey,.donutkey strong{font-size:12px}
+.donutkey{gap:3px;padding:8px 0}
+.info{padding:15px 14px;gap:9px}
+.info strong{font-size:15px}
+.info p{font-size:13px}
+.info svg{width:19px}
+.foot{flex-wrap:wrap;gap:6px}
+table{font-size:12px}
+}
+@media print{
+@page{size:A4 landscape;margin:7mm}
+body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.switch,.actions,details,.iconBtn,.foot{display:none}
+nav,main{width:99%}nav{min-height:50px}.intro{padding:15px 0}
+.plots{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:repeat(4,1fr)}
+.stat{padding:10px 14px}.panel{padding:14px 20px}.plot{height:218px}
+.info{padding:12px}select{appearance:none;border:0;padding-right:0;text-align:right}
+}
+</style>
+</head>
+<body>
+<header><nav aria-label="Portfolio">
+<div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 28V17l7-4v15Z" fill="#67ded3"/><path d="M12 28V9l7-4v23Z" fill="#d9f4f1"/><path d="M23 28V14l7-4v18Z" fill="#e8b461"/></svg>Furqaan Panwala <span>Analytics portfolio</span></div>
+<div class="actions">
+<a id="project" target="_blank" rel="noopener" aria-label="Project on GitHub" title="Project on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4 9 15M10 5H4v15h15v-6"/></svg><span>GitHub</span></a>
+<button id="download" title="Export chart data as CSV" aria-label="Export chart data as CSV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Export CSV</span></button>
+<button title="Print current view" aria-label="Print current view" id="print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6z"/></svg><span>Print</span></button>
+</div></nav></header>
+<div class="switch" id="switch"><div class="tabs" id="tabs" role="group" aria-label="Dashboards"></div></div>
+<main>
+<div class="intro"><div><div class="kicker" id="sub"></div><h1 id="title"></h1></div>
+<div class="choices"><label for="sel" id="kind"></label><select id="sel"></select></div></div>
+<div id="stats" class="metrics" aria-live="polite"></div>
+<div id="plots" class="plots"></div>
+<div class="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M7 12h10m-5-5 5 5-5 5"/></svg><div><strong id="lead"></strong><p id="action"></p></div></div>
+<details id="details"><summary>How to read the numbers</summary><div id="notes"></div></details>
+<div class="foot"><span>Portfolio analysis · Figures reflect the selected sample</span><a id="source" target="_blank" rel="noopener">Power BI report ↗</a></div>
+<noscript>Open this dashboard in a browser with JavaScript enabled to explore the results.</noscript>
+</main>
+<script>
+const dashboards=[
+  {
+    "id": 3,
+    "short": "Pizza sales",
+    "title": "Pizza sales by size",
+    "tagline": "Supreme category   /   Filtered Power BI snapshot",
+    "kind": "Size focus",
+    "colour": "#A04127",
+    "views": [
+      {
+        "label": "All sizes",
+        "metrics": [
+          [
+            "Sales in view",
+            "$208.2k",
+            "Supreme category"
+          ],
+          [
+            "Share of category",
+            "100%",
+            "Revenue by size"
+          ],
+          [
+            "Largest size by sales",
+            "Large",
+            "45.27% of revenue"
+          ],
+          [
+            "Peak sales period",
+            "Afternoon",
+            "All Supreme sizes"
+          ]
+        ],
+        "plots": [
+          {
+            "title": "Revenue by size",
+            "desc": "Supreme category · USD thousands",
+            "kind": "bars",
+            "rows": [
+              [
+                "Large",
+                94.26
+              ],
+              [
+                "Medium",
+                66.48
+              ],
+              [
+                "Small",
+                47.46
+              ]
+            ],
+            "keys": [
+              "Sales in $ thousands"
+            ],
+            "unit": "k",
+            "precision": 2,
+            "scale": 0
+          },
+          {
+            "title": "Sales mix",
+            "desc": "Share of Supreme sales · all sizes",
+            "kind": "ring",
+            "rows": [
+              [
+                "Large",
+                45.27
+              ],
+              [
+                "Medium",
+                31.93
+              ],
+              [
+                "Small",
+                22.8
+              ]
+            ],
+            "keys": [
+              "Share of sales"
+            ],
+            "unit": "%",
+            "precision": 2,
+            "scale": 0
+          }
+        ],
+        "headline": "The Spicy Italian led sales. The Sicilian led order frequency.",
+        "body": "Use unit counts for kitchen prep and sales value for menu pricing. The two rankings answer different questions."
+      },
+      {
+        "label": "Large",
+        "metrics": [
+          [
+            "Sales in view",
+            "$94.26k",
+            "Supreme category"
+          ],
+          [
+            "Share of category",
+            "45.27%",
+            "Revenue by size"
+          ],
+          [
+            "Largest size by sales",
+            "Large",
+            "45.27% of revenue"
+          ],
+          [
+            "Peak sales period",
+            "Afternoon",
+            "All Supreme sizes"
+          ]
+        ],
+        "plots": [
+          {
+            "title": "Revenue by size",
+            "desc": "Supreme category · USD thousands",
+            "kind": "bars",
+            "rows": [
+              [
+                "Large",
+                94.26
+              ],
+              [
+                "Medium",
+                66.48
+              ],
+              [
+                "Small",
+                47.46
+              ]
+            ],
+            "keys": [
+              "Sales in $ thousands"
+            ],
+            "unit": "k",
+            "precision": 2,
+            "scale": 0
+          },
+          {
+            "title": "Sales mix",
+            "desc": "Share of Supreme sales · all sizes",
+            "kind": "ring",
+            "rows": [
+              [
+                "Large",
+                45.27
+              ],
+              [
+                "Medium",
+                31.93
+              ],
+              [
+                "Small",
+                22.8
+              ]
+            ],
+            "keys": [
+              "Share of sales"
+            ],
+            "unit": "%",
+            "precision": 2,
+            "scale": 0
+          }
+        ],
+        "headline": "The Spicy Italian led sales. The Sicilian led order frequency.",
+        "body": "Use unit counts for kitchen prep and sales value for menu pricing. The two rankings answer different questions."
+      },
+      {
+        "label": "Medium",
+        "metrics": [
+          [
+            "Sales in view",
+            "$66.48k",
+            "Supreme category"
+          ],
+          [
+            "Share of category",
+            "31.93%",
+            "Revenue by size"
+          ],
+          [
+            "Largest size by sales",
+            "Large",
+            "45.27% of revenue"
+          ],
+          [
+            "Peak sales period",
+            "Afternoon",
+            "All Supreme sizes"
+          ]
+        ],
+        "plots": [
+          {
+            "title": "Revenue by size",
+            "desc": "Supreme category · USD thousands",
+            "kind": "bars",
+            "rows": [
+              [
+                "Large",
+                94.26
+              ],
+              [
+                "Medium",
+                66.48
+              ],
+              [
+                "Small",
+                47.46
+              ]
+            ],
+            "keys": [
+              "Sales in $ thousands"
+            ],
+            "unit": "k",
+            "precision": 2,
+            "scale": 0
+          },
+          {
+            "title": "Sales mix",
+            "desc": "Share of Supreme sales · all sizes",
+            "kind": "ring",
+            "rows": [
+              [
+                "Large",
+                45.27
+              ],
+              [
+                "Medium",
+                31.93
+              ],
+              [
+                "Small",
+                22.8
+              ]
+            ],
+            "keys": [
+              "Share of sales"
+            ],
+            "unit": "%",
+            "precision": 2,
+            "scale": 0
+          }
+        ],
+        "headline": "The Spicy Italian led sales. The Sicilian led order frequency.",
+        "body": "Use unit counts for kitchen prep and sales value for menu pricing. The two rankings answer different questions."
+      },
+      {
+        "label": "Small",
+        "metrics": [
+          [
+            "Sales in view",
+            "$47.46k",
+            "Supreme category"
+          ],
+          [
+            "Share of category",
+            "22.80%",
+            "Revenue by size"
+          ],
+          [
+            "Largest size by sales",
+            "Large",
+            "45.27% of revenue"
+          ],
+          [
+            "Peak sales period",
+            "Afternoon",
+            "All Supreme sizes"
+          ]
+        ],
+        "plots": [
+          {
+            "title": "Revenue by size",
+            "desc": "Supreme category · USD thousands",
+            "kind": "bars",
+            "rows": [
+              [
+                "Large",
+                94.26
+              ],
+              [
+                "Medium",
+                66.48
+              ],
+              [
+                "Small",
+                47.46
+              ]
+            ],
+            "keys": [
+              "Sales in $ thousands"
+            ],
+            "unit": "k",
+            "precision": 2,
+            "scale": 0
+          },
+          {
+            "title": "Sales mix",
+            "desc": "Share of Supreme sales · all sizes",
+            "kind": "ring",
+            "rows": [
+              [
+                "Large",
+                45.27
+              ],
+              [
+                "Medium",
+                31.93
+              ],
+              [
+                "Small",
+                22.8
+              ]
+            ],
+            "keys": [
+              "Share of sales"
+            ],
+            "unit": "%",
+            "precision": 2,
+            "scale": 0
+          }
+        ],
+        "headline": "The Spicy Italian led sales. The Sicilian led order frequency.",
+        "body": "Use unit counts for kitchen prep and sales value for menu pricing. The two rankings answer different questions."
+      }
+    ],
+    "notes": [
+      "The published Power BI screenshot is filtered to Supreme, all sizes. Dollar values are rounded. The size selector highlights a segment while keeping category totals as context.",
+      "This sample uses only the figures visible in that view. Other categories and time filters are available in the original Power BI file."
+    ],
+    "question": "Which sizes drive the most Supreme pizza sales?",
+    "repo": "https://github.com/Fuqqu1711/Pizza-Sales-Report",
+    "report": "https://github.com/Fuqqu1711/Pizza-Sales-Report/blob/main/Pizza%20Sales%20Reporting.pbix"
+  }
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const fmt=(n,d=0)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const colours=['var(--accent)','var(--alt)','var(--third)'];
+let data,view,idx=0,choice=0;
+const grid='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M10 4v16"/></svg>';
+const chartIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h19M8 16v-5m5 5V5m5 11V8"/></svg>';
+const marks=['M2 5h20v14H2zM2 10h20M9 5v14','M5 21v-8m7 8V4m7 17V8','M4 20 20 4M6 5a2 2 0 1 0 0.1 0M18 15a2 2 0 1 0 0.1 0','M3 18l6-7 4 3 8-10m-6 0h6v6'];
+const dot=i=>'<i class="dot" style="background:'+colours[i]+'"></i>';
+function table(c){
+ return '<table><thead><tr><th>Group</th>'+c.keys.map(k=>'<th>'+esc(k)+'</th>').join('')+'</tr></thead><tbody>'+c.rows.map(r=>'<tr><td>'+esc(r[0])+'</td>'+r.slice(1).map(n=>'<td>'+fmt(n,c.precision)+c.unit+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function chart(c){
+ const legend='<div class="legend">'+c.keys.map((name,i)=>'<div class="key">'+dot(i)+esc(name)+'</div>').join('')+'</div>';
+ const values=c.rows.flatMap(a=>a.slice(1)), max=c.scale||Math.max(...values);
+ const tint=(i)=>data.id===3&&choice>0&&choice!==i+1||data.id===5&&c.kind==='bars'&&c.rows.length===2&&choice!==i?'#a6b7c8':colours[0];
+ if(c.kind==='bars')return c.rows.map(([k,v],i)=>'<div class="row"><div>'+esc(k)+'</div><div class="track"><div class="fill" style="background:'+tint(i)+';width:'+(v/max*100)+'%"></div></div><div class="val">'+fmt(v,c.precision)+c.unit+'</div></div>').join('');
+ if(c.kind==='stack'){
+ const ceiling=Math.max(...c.rows.map(r=>r[1]+r[2]));
+ return legend+c.rows.map(([name,a,b])=>'<div class="row"><span>'+esc(name)+'</span><div class="track"><div class="fill" style="width:'+a/ceiling*100+'%">'+a+'</div><div class="fill alt" style="width:'+b/ceiling*100+'%">'+b+'</div></div><div class="val">'+(a+b)+'</div></div>').join('');}
+ if(c.kind==='pairs'){
+ return legend+c.rows.map(r=>'<div class="row"><span>'+esc(r[0])+'</span><div>'+r.slice(1).map((x,i)=>'<div class="twin"><div class="track"><div class="fill" style="width:'+x/max*100+'%;background:'+colours[i]+'"></div></div><div class="val">'+fmt(x,1)+'%</div></div>').join('')+'</div></div>').join('');}
+ if(c.kind==='ring'){
+ const sum=values.reduce((a,b)=>a+b,0);let at=0;
+ const arcs=values.map((n,i)=>{let width=n/sum*100,offset=at;at+=width;return '<circle cx="100" cy="100" r="80" stroke="'+colours[i]+'" stroke-width="24" pathLength="100" stroke-dasharray="'+(width-.48)+' '+(100-width+.48)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 100 100)" fill="none" opacity="'+(data.id===3&&choice>0&&choice!==i+1?.32:1)+'"/>'}).join('');
+ const val=data.id===3?(choice?c.rows[choice-1][1].toFixed(2)+'%':'100%'):fmt(sum);
+ const label=data.id===3?(choice?view.label:'All sizes'):c.keys[0];
+ return '<svg viewBox="0 0 200 200" aria-hidden="true">'+arcs+'<g text-anchor="middle" fill="#15283e"><text x="100" y="102" font-size="28" font-weight="700">'+val+'</text><text x="100" y="123" font-size="13">'+esc(label)+'</text></g></svg><div>'+c.rows.map((x,i)=>'<div class="donutkey"><span class="key">'+dot(i)+esc(x[0])+'</span><strong>'+fmt(x[1],c.precision)+c.unit+'</strong></div>').join('')+'</div>';}
+ if(c.kind==='line'){
+ const ceiling=Math.ceil(max/40)*40, coords=values.map((v,i)=>[44+438*i/(values.length-1),185-156*v/ceiling]);
+ let grid='',labels='',dots='';
+ for(let i=0;i<5;i++){let y=185-i*39;grid+='<path d="M44 '+y+'H484" stroke="#dfe6ee"/><text x="34" y="'+(y+4)+'" text-anchor="end">'+(i*ceiling/4)+'</text>'}
+ coords.forEach(([x,y],i)=>{labels+='<text x="'+x+'" y="207" text-anchor="middle">'+c.rows[i][0]+'</text>';dots+='<circle cx="'+x+'" cy="'+y+'" r="4.6" fill="var(--accent)" stroke="white" stroke-width="1.5"><title>'+esc(c.rows[i][0])+' · '+values[i]+'k</title></circle>';if(values[i]===max)dots+='<text x="'+x+'" text-anchor="middle" font-weight="700" font-size="14" y="'+(y-12)+'" fill="var(--accent)">'+fmt(max,1)+'k</text>'});
+ const line='M'+coords.map(c=>c.join(' ')).join(' L');
+ return '<svg aria-hidden="true" viewBox="0 0 514 222"><g fill="#50657a" font-size="13">'+grid+labels+'</g><path d="'+line+' V185H44Z" fill="var(--accent)" opacity=".07"/><path d="'+line+'" stroke="var(--accent)" stroke-width="3" fill="none" stroke-linejoin="round"/>'+dots+'</svg>';}
+}
+function draw(){
+ view=data.views[choice];$('sel').value=String(choice);
+ $('stats').innerHTML=view.metrics.map(([k,v,d],i)=>'<div class="stat"><div class="label"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+marks[i]+'"/></svg>'+esc(k)+'</div><strong>'+esc(v)+'</strong><small>'+esc(d)+'</small></div>').join('');
+ $('plots').innerHTML=view.plots.map((c,i)=>'<section class="panel"><div class="chartMenu"><h2>'+esc(c.title)+'</h2><button class="iconBtn" id="mode'+i+'" aria-label="Show table for '+esc(c.title)+'" title="Show table">'+grid+'</button></div><p class="caption">'+esc(c.desc)+'</p><div class="plot '+c.kind+'" id="plot'+i+'">'+chart(c)+'</div></section>').join('');
+ view.plots.forEach((c,i)=>{let tab=false;const button=$('mode'+i);button.onclick=()=>{tab=!tab;let el=$('plot'+i);el.className='plot '+(tab?'table':c.kind);el.innerHTML=tab?table(c):chart(c);button.innerHTML=tab?chartIcon:grid;button.title=tab?'Show chart':'Show table';button.setAttribute('aria-label',button.title+' for '+c.title)}});
+ $('lead').textContent=view.headline;$('action').textContent=view.body;
+}
+function activate(id){
+ idx=id;data=dashboards[id];choice=0;document.documentElement.style.setProperty('--accent',data.colour);document.title=data.title+' | Furqaan Panwala';
+ $('title').textContent=data.title;$('sub').textContent=data.tagline;$('kind').textContent=data.kind;$('project').href=data.repo;$('source').href=data.report;
+ $('notes').innerHTML=data.notes.map(v=>'<p>'+esc(v)+'</p>').join('')+(data.id===3?'<a href="'+data.repo+'/blob/main/dashboard_preview.png" target="_blank" rel="noopener">Original Power BI view ↗</a>':'<a href="'+data.repo+'/blob/main/analysis/metrics.sql" target="_blank" rel="noopener">SQL checks ↗</a>');
+ $('details').open=false;$('sel').innerHTML=data.views.map((v,i)=>'<option value="'+i+'">'+esc(v.label)+'</option>').join('');
+ Array.from($('tabs').children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===id)));
+ draw();
+}
+$('sel').onchange=e=>{choice=Number(e.target.value);draw()};
+$('download').onclick=()=>{
+ const rows=[[data.title,view.label],...view.metrics,[],...view.plots.flatMap(c=>[[c.title,...c.keys],...c.rows,[]])];
+ const csv=rows.map(r=>r.map(c=>'"'+String(c).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download=(data.short+'-'+view.label).replace(/[^a-z0-9]+/ig,'-')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+$('print').onclick=()=>window.print();
+$('switch').hidden=dashboards.length===1;
+dashboards.forEach((d,i)=>{let b=document.createElement('button');b.textContent=d.short;b.onclick=()=>activate(i);$('tabs').appendChild(b)});
+activate(0);
+</script>
+</body>
+</html>
